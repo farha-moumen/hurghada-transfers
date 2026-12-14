@@ -157,9 +157,10 @@ html[lang="ar"] .nav a{letter-spacing:0;text-transform:none;font-size:.9375rem}
   .nav{
     position:fixed;inset:0;background:var(--deep);color:var(--paper);
     flex-direction:column;justify-content:center;gap:1.6rem;padding:var(--pad);
-    transform:translateY(-100%);transition:transform .45s var(--ease);z-index:-1
+    transform:translateY(-100%);transition:transform .45s var(--ease),visibility .45s;z-index:-1;
+    visibility:hidden;pointer-events:none
   }
-  .nav.is-open{transform:none}
+  .nav.is-open{transform:none;visibility:visible;pointer-events:auto}
   .nav a{font-size:1.35rem;font-family:var(--serif);text-transform:none;letter-spacing:0;opacity:1}
   .nav-toggle{display:block;order:-1;margin-inline-start:auto}
   .header-cta{display:none}
