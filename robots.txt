@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://farha-moumen.github.io/hurghada-transfers/sitemap.xml
