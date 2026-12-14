@@ -1,0 +1,120 @@
+/* Red Sea Line — interactions */
+(function () {
+  'use strict';
+
+  /* header state */
+  var header = document.querySelector('.site-header');
+  var isHome = document.body.classList.contains('page-home');
+  function onScroll() {
+    if (!header) return;
+    var stuck = window.scrollY > (isHome ? 40 : 8);
+    header.classList.toggle('is-stuck', stuck);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* mobile nav */
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      document.body.classList.toggle('nav-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        nav.classList.remove('is-open');
+        document.body.classList.remove('nav-open');
+      }
+    });
+  }
+
+  /* reveal on scroll */
+  var reveals = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && reveals.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* price widget */
+  var widget = document.querySelector('[data-widget]');
+  if (widget) {
+    var dest = widget.querySelector('#w-dest');
+    var veh = widget.querySelector('#w-vehicle');
+    var out = widget.querySelector('[data-price]');
+    var note = widget.querySelector('[data-price-note]');
+    function update() {
+      var opt = dest.options[dest.selectedIndex];
+      var v = veh.value;
+      var price = opt.getAttribute('data-' + v);
+      var name = veh.options[veh.selectedIndex].getAttribute('data-name');
+      if (price && out) {
+        out.textContent = '€' + price;
+        if (note) note.textContent = name || '';
+      }
+    }
+    dest.addEventListener('change', update);
+    veh.addEventListener('change', update);
+    update();
+
+    var go = widget.querySelector('[data-widget-go]');
+    if (go) {
+      go.addEventListener('click', function (e) {
+        e.preventDefault();
+        var q = 'dest=' + encodeURIComponent(dest.value) + '&vehicle=' + encodeURIComponent(veh.value);
+        var d = widget.querySelector('#w-date');
+        if (d && d.value) q += '&date=' + encodeURIComponent(d.value);
+        window.location.href = widget.getAttribute('data-book-page') + '?' + q;
+      });
+    }
+  }
+
+  /* prefill booking form from url */
+  var form = document.querySelector('[data-book-form]');
+  if (form) {
+    var params = new URLSearchParams(window.location.search);
+    ['dest', 'vehicle', 'date'].forEach(function (k) {
+      if (!params.has(k)) return;
+      var el = form.querySelector('[name="' + k + '"]');
+      if (!el) return;
+      var val = params.get(k);
+      var found = false;
+      Array.prototype.forEach.call(el.options || [], function (o) {
+        if (o.value === val) { el.value = val; found = true; }
+      });
+      if (el.type === 'date') el.value = val;
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lines = [form.getAttribute('data-msg-intro')];
+      Array.prototype.forEach.call(form.elements, function (el) {
+        if (!el.name || !el.value) return;
+        if (el.type === 'submit' || el.type === 'button') return;
+        var label = form.querySelector('label[for="' + el.id + '"]');
+        var text = label ? label.textContent.replace(/\s*\*$/, '').trim() : el.name;
+        var shown = el.tagName === 'SELECT' ? el.options[el.selectedIndex].text : el.value;
+        lines.push(text + ': ' + shown);
+      });
+      var url = 'https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(lines.join('\n'));
+      window.open(url, '_blank', 'noopener');
+      var status = form.querySelector('[data-form-status]');
+      if (status) status.textContent = form.getAttribute('data-msg-sent');
+    });
+  }
+
+  /* year */
+  document.querySelectorAll('[data-year]').forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+})();
