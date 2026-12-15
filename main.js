@@ -83,7 +83,7 @@
   var form = document.querySelector('[data-book-form]');
   if (form) {
     var params = new URLSearchParams(window.location.search);
-    ['dest', 'vehicle', 'date'].forEach(function (k) {
+    ['dest', 'vehicle', 'date', 'tour', 'type'].forEach(function (k) {
       if (!params.has(k)) return;
       var el = form.querySelector('[name="' + k + '"]');
       if (!el) return;
