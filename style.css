@@ -458,6 +458,18 @@ p,li,h1,h2,h3,summary{overflow-wrap:break-word}
   .lang span{opacity:.26}
 }
 
+/* narrow phones: keep brand, menu and language codes on one row */
+@media(max-width:430px){
+  .site-header{padding-inline:14px}
+  .header-end{gap:.6rem}
+  .lang{gap:.18rem;font-size:.5625rem;letter-spacing:.01em}
+  .lang span{display:none}
+}
+@media(max-width:360px){
+  .brand__name{font-size:1rem}
+  .brand__sub{font-size:.5625rem;letter-spacing:.06em}
+}
+
 /* tour cards: landscape crop so the subject in the photo survives at card size */
 .dest-card[href*="tour-"] .dest-card__media{aspect-ratio:3/2}
 .dest-card[href*="tour-"] .dest-card__media img{object-position:center 62%}
