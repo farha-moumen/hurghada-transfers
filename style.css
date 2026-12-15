@@ -441,3 +441,12 @@ html[lang="ar"] .bookbar__lbl{letter-spacing:0;font-size:.75rem;text-transform:n
 .dest-card--full .dest-card__price{color:var(--ink)}
 .dest-card__text{display:none}
 .dest-card--full .dest-card__text{display:block;font-size:.875rem;line-height:1.55;color:var(--ink-2);margin-top:.55rem}
+
+/* four languages on a phone: keep the header inside the viewport */
+@media(max-width:760px){
+  body{overflow-x:hidden}
+  .site-header{gap:.8rem}
+  .header-end{gap:.85rem}
+  .header-cta{display:none}
+  .lang{gap:.38rem;font-size:.625rem;letter-spacing:.08em}
+}
