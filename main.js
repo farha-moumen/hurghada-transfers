@@ -120,7 +120,10 @@
     if (!a) return;
     var code = a.getAttribute('hreflang');
     if (!code) return;
-    try { localStorage.setItem('rsl_lang', code); } catch (err) {}
+    try {
+      localStorage.setItem('rsl_lang_v2', JSON.stringify({ l: code, t: Date.now() }));
+      localStorage.removeItem('rsl_lang');
+    } catch (err) {}
   });
 
   /* year */
