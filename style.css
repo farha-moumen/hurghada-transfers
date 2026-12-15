@@ -442,11 +442,19 @@ html[lang="ar"] .bookbar__lbl{letter-spacing:0;font-size:.75rem;text-transform:n
 .dest-card__text{display:none}
 .dest-card--full .dest-card__text{display:block;font-size:.875rem;line-height:1.55;color:var(--ink-2);margin-top:.55rem}
 
-/* four languages on a phone: keep the header inside the viewport */
-@media(max-width:760px){
-  body{overflow-x:hidden}
-  .site-header{gap:.8rem}
-  .header-end{gap:.85rem}
+/* phones: the header is brand + menu button; the language switcher lives in the menu */
+.split>*{min-width:0}
+p,li,h1,h2,h3,summary{overflow-wrap:break-word}
+@media(max-width:1023px){
   .header-cta{display:none}
-  .lang{gap:.38rem;font-size:.625rem;letter-spacing:.08em}
+  .lang{
+    position:fixed;left:50%;bottom:clamp(4.5rem,14vh,9rem);transform:translateX(-50%);
+    z-index:70;gap:1rem;font-size:.8125rem;letter-spacing:.12em;
+    color:#FBF7F0;opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .3s var(--ease),visibility .3s
+  }
+  body.nav-open .lang{opacity:1;visibility:visible;pointer-events:auto}
+  .lang a{opacity:.75}
+  .lang a[aria-current="true"]{opacity:1}
+  .lang span{opacity:.4}
 }
