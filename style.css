@@ -458,3 +458,7 @@ p,li,h1,h2,h3,summary{overflow-wrap:break-word}
   .lang a[aria-current="true"]{opacity:1}
   .lang span{opacity:.4}
 }
+
+/* tour cards: landscape crop so the subject in the photo survives at card size */
+.dest-card[href*="tour-"] .dest-card__media{aspect-ratio:3/2}
+.dest-card[href*="tour-"] .dest-card__media img{object-position:center 62%}
