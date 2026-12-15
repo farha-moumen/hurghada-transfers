@@ -113,6 +113,16 @@
     });
   }
 
+
+  /* remember the language a visitor picks, so the root does not bounce them */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('.lang a') : null;
+    if (!a) return;
+    var code = a.getAttribute('hreflang');
+    if (!code) return;
+    try { localStorage.setItem('rsl_lang', code); } catch (err) {}
+  });
+
   /* year */
   document.querySelectorAll('[data-year]').forEach(function (el) {
     el.textContent = new Date().getFullYear();
