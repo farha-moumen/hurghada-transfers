@@ -503,3 +503,29 @@ p,li,h1,h2,h3,summary{overflow-wrap:break-word}
 /* tour cards: landscape crop so the subject in the photo survives at card size */
 .dest-card[href*="tour-"] .dest-card__media{aspect-ratio:3/2}
 .dest-card[href*="tour-"] .dest-card__media img{object-position:center 62%}
+
+/* Transfer quote panel is on a light surface. */
+.quote-panel .btn--ghost{color:var(--deep);border-color:var(--deep)}
+.quote-panel .btn--ghost:hover{background:var(--deep);color:var(--paper);border-color:var(--deep)}
+/* Give route names their own rows so native controls have room for the text. */
+@media(max-width:520px){
+  .bookbar__field:nth-child(-n+2){grid-column:1/-1}
+  .bookbar__val{white-space:normal;overflow:visible;text-overflow:clip}
+}
+.photo-credits{display:grid;gap:0;margin-bottom:2rem}
+.photo-credits li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.65fr);gap:.8rem 2rem;padding:1.3rem 0;border-bottom:1px solid var(--line)}
+.photo-credits li h2{font-size:1.13rem;font-family:var(--serif);line-height:1.4;overflow-wrap:anywhere}
+.photo-credits li p{font-size:.83rem;color:var(--ink-2);margin-top:.35rem}
+.credit-links{display:flex;gap:.4rem 1rem;flex-wrap:wrap;font-size:.83rem;align-content:center}
+.credit-links a,.footer-bottom .credit a{text-decoration:underline;text-underline-offset:.18em}
+.credit-links code{flex-basis:100%;font-size:.78rem;overflow-wrap:anywhere;color:var(--ink-3)}
+@media(max-width:650px){.photo-credits li{grid-template-columns:1fr}}
+/* Tour summaries use these rows for prose, so allow both cells to wrap. */
+.pricerow>*{min-width:0}
+.pricerow__price{white-space:normal;overflow-wrap:anywhere;text-align:end}
+@media(max-width:520px){
+  .pricerows div.pricerow{display:grid;justify-content:stretch;gap:.3rem}
+  .pricerows div.pricerow .pricerow__price{text-align:start;font-size:1rem;line-height:1.45}
+}
+@media(min-width:900px){html[lang="pl"] .bookbar{grid-template-columns:1fr 1.2fr .9fr .9fr auto}}
+@media(min-width:521px){.pricerows div.pricerow{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}}
