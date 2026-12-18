@@ -58,10 +58,8 @@
       var v = veh.value;
       var price = opt.getAttribute('data-' + v);
       var name = veh.options[veh.selectedIndex].getAttribute('data-name');
-      if (price && out) {
-        out.textContent = '€' + price;
-        if (note) note.textContent = name || '';
-      }
+      if (out) out.textContent = '';
+      if (note) note.textContent = name || '';
     }
     dest.addEventListener('change', update);
     veh.addEventListener('change', update);
