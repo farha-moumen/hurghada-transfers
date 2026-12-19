@@ -101,7 +101,8 @@
         if (form.reportValidity) form.reportValidity();
         return;
       }
-      if (form.getAttribute('data-enabled') !== '1') {
+      var endpoint = form.getAttribute('data-endpoint');
+      if (form.getAttribute('data-enabled') !== '1' || !endpoint) {
         if (status) {
           status.className = 'form-status is-err';
           status.textContent = form.getAttribute('data-off') || '';
@@ -125,7 +126,7 @@
       if (status) { status.className = 'form-status'; status.textContent = ''; }
       var ctrl = ('AbortController' in window) ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 9000) : null;
-      fetch(form.getAttribute('data-endpoint'), {
+      fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         signal: ctrl ? ctrl.signal : undefined,
