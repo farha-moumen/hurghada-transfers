@@ -48,22 +48,27 @@
 <section class="section">
   <div class="wrap split split--wide">
     <div>
-      <form class="form" data-book-form data-wa="201031335253" data-msg-intro="Hallo, ich möchte einen Transfer oder einen Ausflug in Hurghada buchen." data-msg-sent="WhatsApp wird geöffnet…" novalidate>
+      <form class="form" data-book-form data-endpoint="https://formsubmit.co/ajax/Lifetoursegypt@gmail.com"
+        data-sending="Senden…" data-submit="Anfrage senden" data-ok="Danke — Ihre Anfrage ist bei uns. Wir antworten per WhatsApp oder telefonisch innerhalb von 15 Minuten." data-err="Die Anfrage ging nicht durch. Bitte erneut versuchen oder per WhatsApp schreiben.">
+        <input type="hidden" name="_subject" value="Neue Anfrage von Red Sea Line">
+        <input type="hidden" name="_language" value="de">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-grid">
-          <div class="field"><label for="b-type">Was Sie buchen</label><select id="b-type" name="type"><option value="Transfer">Transfer</option><option value="Ausflug">Ausflug</option></select></div>
-          <div class="field"><label for="b-tour">Ausflug</label><select id="b-tour" name="tour"><option value="">Ausflug wählen</option><option value="giftun">Giftun-Inseln: Schnorcheln und Delfine</option><option value="dive">Erster Tauchgang: die Riffe bei Safaga</option><option value="desert">Wüste am Abend: Quads und ein Beduinenessen</option><option value="luxor">Luxor an einem Tag: Karnak und das Tal der Könige</option><option value="wadi">Wadi El Gemal: das Schutzgebiet und seine Mangroven</option><option value="sunset">Sonnenuntergang in El Gouna: Lagunen und Essen am Wasser</option></select></div>
           <div class="field"><label for="b-name">Name *</label><input id="b-name" name="name" type="text" autocomplete="name" required></div>
           <div class="field"><label for="b-phone">Telefon oder WhatsApp *</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" required></div>
-          <div class="field"><label for="b-flight">Flugnummer</label><input id="b-flight" name="flight" type="text" placeholder="MS 45"></div>
-          <div class="field"><label for="b-date">Ankunft, Datum und Zeit</label><input id="b-date" name="date" type="datetime-local"></div>
-          <div class="field"><label for="b-dest">Ziel</label><select id="b-dest" name="dest"><option value="">Ziel</option><option value="hurghada">Hurghada, Stadthotels</option><option value="sahl">Sahl Hasheesh</option><option value="gouna">El Gouna</option><option value="makadi">Makadi Bay</option><option value="soma">Soma Bay</option><option value="safaga">Safaga</option><option value="quseir">El Quseir</option><option value="marsa">Marsa Alam</option><option value="portghalib">Port Ghalib</option><option value="luxor">Luxor</option></select></div>
-          <div class="field"><label for="b-pax">Gäste</label><select id="b-pax" name="pax"><option value="1 Gast">1 Gast</option><option value="2 Gäste">2 Gäste</option><option value="3 Gäste">3 Gäste</option><option value="4 Gäste">4 Gäste</option><option value="5 Gäste">5 Gäste</option><option value="6 Gäste">6 Gäste</option><option value="7–9 Gäste">7–9 Gäste</option><option value="10–12 Gäste">10–12 Gäste</option></select></div>
-          <div class="field"><label for="b-vehicle">Fahrzeugklasse</label><select id="b-vehicle" name="vehicle"><option value="Limousine (1–3)">Limousine (1–3)</option><option value="Minivan (4–6)">Minivan (4–6)</option><option value="Minibus (7–12)">Minibus (7–12)</option><option value="Beraten Sie mich">Beraten Sie mich</option></select></div>
-          <div class="field"><label for="b-email">E-Mail (optional)</label><input id="b-email" name="email" type="email" autocomplete="email"></div>
+          <div class="field"><label for="b-type">Leistung</label><select id="b-type" name="type"><option value="Transfer">Transfer</option><option value="Ausflug">Ausflug</option></select></div>
+          <div class="field"><label for="b-tour">Ausflug</label><select id="b-tour" name="tour"><option value="">Ausflug wählen</option><option value="giftun">Giftun-Inseln: Schnorcheln und Delfine</option><option value="dive">Erster Tauchgang: die Riffe bei Safaga</option><option value="desert">Wüste am Abend: Quads und ein Beduinenessen</option><option value="luxor">Luxor an einem Tag: Karnak und das Tal der Könige</option><option value="wadi">Wadi El Gemal: das Schutzgebiet und seine Mangroven</option><option value="sunset">Sonnenuntergang in El Gouna: Lagunen und Essen am Wasser</option></select></div>
+          <div class="field"><label for="b-date">Datum</label><input id="b-date" name="date" type="date"></div>
+          <div class="field"><label for="b-pax">Personen</label><select id="b-pax" name="pax"><option value="1 Gast">1 Gast</option><option value="2 Gäste">2 Gäste</option><option value="3 Gäste">3 Gäste</option><option value="4 Gäste">4 Gäste</option><option value="5 Gäste">5 Gäste</option><option value="6 Gäste">6 Gäste</option><option value="7–9 Gäste">7–9 Gäste</option><option value="10–12 Gäste">10–12 Gäste</option></select></div>
+          <div class="field"><label for="b-from">Abholort</label><input id="b-from" name="from" type="text" placeholder="z. B. Flughafen Hurghada"></div>
+          <div class="field"><label for="b-to">Ziel</label><select id="b-to" name="to"><option value="">Ziel wählen</option><option value="hurghada">Hurghada, Stadthotels</option><option value="sahl">Sahl Hasheesh</option><option value="gouna">El Gouna</option><option value="makadi">Makadi Bay</option><option value="soma">Soma Bay</option><option value="safaga">Safaga</option><option value="quseir">El Quseir</option><option value="marsa">Marsa Alam</option><option value="portghalib">Port Ghalib</option><option value="luxor">Luxor</option></select></div>
         </div>
-        <div class="field"><label for="b-notes">Was wir wissen sollten</label><textarea id="b-notes" name="notes" placeholder="Kindersitz, zusätzliches Gepäck, Reisen mit Haustier…"></textarea></div>
-        <button class="btn" type="submit">Per WhatsApp senden</button>
-        <p class="form-note">Der Knopf öffnet WhatsApp mit fertiger Nachricht. Sie drücken auf Senden.</p>
+        <div class="field"><label for="b-notes">Hinweise</label><textarea id="b-notes" name="notes" placeholder="Alter der Kinder, Koffer, Flugnummer…"></textarea></div>
+        <div class="form-actions">
+          <button class="btn" type="submit">Anfrage senden</button>
+          <a class="btn btn--ghost" href="https://wa.me/201031335253?text=Hallo%2C%20ich%20m%C3%B6chte%20einen%20Transfer%20buchen.%0AVon%3A%20%0ABis%3A%20%0ADatum%3A%20%0APersonen%3A%20%0AFlugnummer%3A%20">Per WhatsApp schreiben</a>
+        </div>
+        <p class="form-note">Die Anfrage geht direkt in unser Postfach. WhatsApp ist der zweite Weg, wenn Sie lieber selbst schreiben.</p>
         <p class="form-status" data-form-status aria-live="polite"></p>
       </form>
     </div>
@@ -97,6 +102,7 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 Red Sea Line</span>
+      <span class="visits" data-visits hidden>Besuche <span data-visits-n>0</span></span>
       <span>Demonstrationskonzept — nicht die Live-Website des Unternehmens. · <span data-year>2026</span></span>
       <span class="credit">Design und Umsetzung: Farha Moumen Shaban · <a href="de-photo-credits.html">Bildnachweise</a></span>
     </div>

@@ -95,20 +95,70 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var lines = [form.getAttribute('data-msg-intro')];
+      var status = form.querySelector('[data-form-status]');
+      var btn = form.querySelector('button[type="submit"]');
+      if (form.checkValidity && !form.checkValidity()) {
+        if (form.reportValidity) form.reportValidity();
+        return;
+      }
+      var data = {};
       Array.prototype.forEach.call(form.elements, function (el) {
         if (!el.name || !el.value) return;
-        if (el.type === 'submit' || el.type === 'button') return;
+        if (el.type === 'submit' || el.type === 'button' || el.type === 'hidden') return;
         var label = form.querySelector('label[for="' + el.id + '"]');
         var text = label ? label.textContent.replace(/\s*\*$/, '').trim() : el.name;
         var shown = el.tagName === 'SELECT' ? el.options[el.selectedIndex].text : el.value;
-        lines.push(text + ': ' + shown);
+        data[text] = shown;
       });
-      var url = 'https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(lines.join('\n'));
-      window.open(url, '_blank', 'noopener');
-      var status = form.querySelector('[data-form-status]');
-      if (status) status.textContent = form.getAttribute('data-msg-sent');
+      data['Strona'] = data['Strona'] || location.pathname;
+      var subject = form.querySelector('input[name="_subject"]');
+      if (subject) data._subject = subject.value;
+      var label0 = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = form.getAttribute('data-sending') || label0; }
+      if (status) { status.className = 'form-status'; status.textContent = ''; }
+      fetch(form.getAttribute('data-endpoint'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; });
+      }).then(function (res) {
+        var ok = res && (res.success === 'true' || res.success === true);
+        if (status) {
+          status.className = 'form-status ' + (ok ? 'is-ok' : 'is-err');
+          status.textContent = ok ? form.getAttribute('data-ok') : form.getAttribute('data-err');
+        }
+        if (ok && form.reset) form.reset();
+      }).catch(function () {
+        if (status) {
+          status.className = 'form-status is-err';
+          status.textContent = form.getAttribute('data-err');
+        }
+      }).then(function () {
+        if (btn) { btn.disabled = false; btn.textContent = form.getAttribute('data-submit') || label0; }
+      });
     });
+  }
+
+
+  /* visitor counter: the figure is 2000 plus the real count from the counter service.
+     A visitor is counted once; a reload only reads the number. */
+  var vis = document.querySelector('[data-visits]');
+  if (vis) {
+    var counted = false;
+    try { counted = localStorage.getItem('rsl_visit') === '1'; } catch (err) {}
+    var url = 'https://abacus.jasoncameron.dev/' + (counted ? 'get' : 'hit') + '/red-sealine/visitors';
+    fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || typeof d.value !== 'number') return;
+      if (!counted) { try { localStorage.setItem('rsl_visit', '1'); } catch (err) {} }
+      var n = 2000 + d.value;
+      var el = vis.querySelector('[data-visits-n]');
+      if (el) {
+        try { el.textContent = new Intl.NumberFormat(document.documentElement.lang || 'pl').format(n); }
+        catch (err) { el.textContent = String(n); }
+      }
+      vis.hidden = false;
+    }).catch(function () {});
   }
 
 

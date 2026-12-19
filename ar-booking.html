@@ -48,22 +48,27 @@
 <section class="section">
   <div class="wrap split split--wide">
     <div>
-      <form class="form" data-book-form data-wa="201031335253" data-msg-intro="مرحباً، أريد حجز توصيل من مطار الغردقة." data-msg-sent="نفتح واتساب…" novalidate>
+      <form class="form" data-book-form data-endpoint="https://formsubmit.co/ajax/Lifetoursegypt@gmail.com"
+        data-sending="جارٍ الإرسال…" data-submit="أرسل الطلب" data-ok="شكراً — وصلنا طلبك. سنرد على واتساب أو بالهاتف خلال 15 دقيقة." data-err="لم يُرسل الطلب. حاول مرة أخرى أو راسلنا على واتساب.">
+        <input type="hidden" name="_subject" value="طلب جديد من Red Sea Line">
+        <input type="hidden" name="_language" value="ar">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-grid">
-          <div class="field"><label for="b-type">ماذا تحجز</label><select id="b-type" name="type"><option value="توصيل">توصيل</option><option value="رحلة">رحلة</option></select></div>
-          <div class="field"><label for="b-tour">الرحلة</label><select id="b-tour" name="tour"><option value="">اختر رحلة</option><option value="giftun">جزر جفتون: سنوركلينج ودلافين</option><option value="dive">أول غوصة: شعاب سفاجا</option><option value="desert">الصحراء مساءً: دراجات رباعية وعشاء بدوي</option><option value="luxor">الأقصر في يوم: الكرنك ووادي الملوك</option><option value="wadi">وادي الجمال: المحمية والمانغروف</option><option value="sunset">غروب الجونة: بحيرات وعشاء على الماء</option></select></div>
           <div class="field"><label for="b-name">الاسم *</label><input id="b-name" name="name" type="text" autocomplete="name" required></div>
           <div class="field"><label for="b-phone">الهاتف أو واتساب *</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" required></div>
-          <div class="field"><label for="b-flight">رقم الرحلة</label><input id="b-flight" name="flight" type="text" placeholder="MS 45"></div>
-          <div class="field"><label for="b-date">تاريخ ووقت الوصول</label><input id="b-date" name="date" type="datetime-local"></div>
-          <div class="field"><label for="b-dest">الوجهة</label><select id="b-dest" name="dest"><option value="">الوجهة</option><option value="hurghada">الغردقة، فنادق المدينة</option><option value="sahl">سهل حشيش</option><option value="gouna">الجونة</option><option value="makadi">خليج مكادي</option><option value="soma">سوما باي</option><option value="safaga">سفاجا</option><option value="quseir">القصير</option><option value="marsa">مرسى علم</option><option value="portghalib">ميناء الجلب</option><option value="luxor">الأقصر</option></select></div>
-          <div class="field"><label for="b-pax">عدد المسافرين</label><select id="b-pax" name="pax"><option value="مسافر واحد">مسافر واحد</option><option value="مسافران">مسافران</option><option value="3 مسافرين">3 مسافرين</option><option value="4 مسافرين">4 مسافرين</option><option value="5 مسافرين">5 مسافرين</option><option value="6 مسافرين">6 مسافرين</option><option value="7–9 مسافرين">7–9 مسافرين</option><option value="10–12 مسافراً">10–12 مسافراً</option></select></div>
-          <div class="field"><label for="b-vehicle">نوع السيارة</label><select id="b-vehicle" name="vehicle"><option value="سيدان (1–3)">سيدان (1–3)</option><option value="ميني فان (4–6)">ميني فان (4–6)</option><option value="ميني باص (7–12)">ميني باص (7–12)</option><option value="اقترح لي">اقترح لي</option></select></div>
-          <div class="field"><label for="b-email">البريد الإلكتروني (اختياري)</label><input id="b-email" name="email" type="email" autocomplete="email"></div>
+          <div class="field"><label for="b-type">الخدمة</label><select id="b-type" name="type"><option value="توصيل">توصيل</option><option value="رحلة">رحلة</option></select></div>
+          <div class="field"><label for="b-tour">الرحلة</label><select id="b-tour" name="tour"><option value="">اختر رحلة</option><option value="giftun">جزر جفتون: سنوركلينج ودلافين</option><option value="dive">أول غوصة: شعاب سفاجا</option><option value="desert">الصحراء مساءً: دراجات رباعية وعشاء بدوي</option><option value="luxor">الأقصر في يوم: الكرنك ووادي الملوك</option><option value="wadi">وادي الجمال: المحمية والمانغروف</option><option value="sunset">غروب الجونة: بحيرات وعشاء على الماء</option></select></div>
+          <div class="field"><label for="b-date">التاريخ</label><input id="b-date" name="date" type="date"></div>
+          <div class="field"><label for="b-pax">عدد الأشخاص</label><select id="b-pax" name="pax"><option value="مسافر واحد">مسافر واحد</option><option value="مسافران">مسافران</option><option value="3 مسافرين">3 مسافرين</option><option value="4 مسافرين">4 مسافرين</option><option value="5 مسافرين">5 مسافرين</option><option value="6 مسافرين">6 مسافرين</option><option value="7–9 مسافرين">7–9 مسافرين</option><option value="10–12 مسافراً">10–12 مسافراً</option></select></div>
+          <div class="field"><label for="b-from">مكان الاستلام</label><input id="b-from" name="from" type="text" placeholder="مثلاً مطار الغردقة"></div>
+          <div class="field"><label for="b-to">الوجهة</label><select id="b-to" name="to"><option value="">اختر الوجهة</option><option value="hurghada">الغردقة، فنادق المدينة</option><option value="sahl">سهل حشيش</option><option value="gouna">الجونة</option><option value="makadi">خليج مكادي</option><option value="soma">سوما باي</option><option value="safaga">سفاجا</option><option value="quseir">القصير</option><option value="marsa">مرسى علم</option><option value="portghalib">ميناء الجلب</option><option value="luxor">الأقصر</option></select></div>
         </div>
-        <div class="field"><label for="b-notes">ملاحظات</label><textarea id="b-notes" name="notes" placeholder="مقعد أطفال، أمتعة كثيرة، سفر مع حيوان أليف…"></textarea></div>
-        <button class="btn" type="submit">أرسل على واتساب</button>
-        <p class="form-note">الزر يفتح واتساب والرسالة جاهزة. الإرسال يتم منك.</p>
+        <div class="field"><label for="b-notes">ملاحظات</label><textarea id="b-notes" name="notes" placeholder="أعمار الأطفال، الحقائب، رقم الرحلة…"></textarea></div>
+        <div class="form-actions">
+          <button class="btn" type="submit">أرسل الطلب</button>
+          <a class="btn btn--ghost" href="https://wa.me/201031335253?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84.%0A%D9%85%D9%86%3A%20%0A%D8%A5%D9%84%D9%89%3A%20%0A%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%3A%20%0A%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5%3A%20%0A%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A9%3A%20">راسلنا على واتساب</a>
+        </div>
+        <p class="form-note">الطلب يصل مباشرة إلى بريدنا. واتساب طريق ثانٍ إن فضّلت الكتابة بنفسك.</p>
         <p class="form-status" data-form-status aria-live="polite"></p>
       </form>
     </div>
@@ -97,6 +102,7 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 ريد سي لاين</span>
+      <span class="visits" data-visits hidden>الزيارات <span data-visits-n>0</span></span>
       <span>نموذج تجريبي للتصميم — ليس الموقع الرسمي للشركة. · <span data-year>2026</span></span>
       <span class="credit">إعداد: فرحة مؤمن شعبان · <a href="ar-photo-credits.html">حقوق الصور</a></span>
     </div>

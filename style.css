@@ -529,3 +529,10 @@ p,li,h1,h2,h3,summary{overflow-wrap:break-word}
 }
 @media(min-width:900px){html[lang="pl"] .bookbar{grid-template-columns:1fr 1.2fr .9fr .9fr auto}}
 @media(min-width:521px){.pricerows div.pricerow{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}}
+
+.visits{color:rgba(255,255,255,.55);white-space:nowrap}
+.form-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:.5rem}
+.btn[disabled]{opacity:.6;cursor:default}
+.form-status{margin-top:1rem;font-size:.9375rem;line-height:1.5}
+.form-status.is-ok{color:#1f7a4d}
+.form-status.is-err{color:#b3261e}
