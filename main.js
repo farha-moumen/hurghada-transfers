@@ -162,7 +162,7 @@
   if (vis) {
     var counted = false;
     try { counted = localStorage.getItem('rsl_visit') === '1'; } catch (err) {}
-    var url = 'https://abacus.jasoncameron.dev/' + (counted ? 'get' : 'hit') + '/red-sealine/guests';
+    var url = 'https://abacus.jasoncameron.dev/' + (counted ? 'get' : 'hit') + '/red-sealine/visits';
     fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       var n0 = null;
       if (d && typeof d.value === 'number') n0 = d.value;
