@@ -101,6 +101,13 @@
         if (form.reportValidity) form.reportValidity();
         return;
       }
+      if (form.getAttribute('data-enabled') !== '1') {
+        if (status) {
+          status.className = 'form-status is-err';
+          status.textContent = form.getAttribute('data-off') || '';
+        }
+        return;
+      }
       var data = {};
       Array.prototype.forEach.call(form.elements, function (el) {
         if (!el.name || !el.value) return;
@@ -152,7 +159,7 @@
   if (vis) {
     var counted = false;
     try { counted = localStorage.getItem('rsl_visit') === '1'; } catch (err) {}
-    var url = 'https://abacus.jasoncameron.dev/' + (counted ? 'get' : 'hit') + '/red-sealine/visitors';
+    var url = 'https://abacus.jasoncameron.dev/' + (counted ? 'get' : 'hit') + '/red-sealine/guests';
     fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || typeof d.value !== 'number') return;
       if (!counted) { try { localStorage.setItem('rsl_visit', '1'); } catch (err) {} }
