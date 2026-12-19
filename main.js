@@ -116,13 +116,17 @@
       var label0 = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = form.getAttribute('data-sending') || label0; }
       if (status) { status.className = 'form-status'; status.textContent = ''; }
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 9000) : null;
       fetch(form.getAttribute('data-endpoint'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        signal: ctrl ? ctrl.signal : undefined,
         body: JSON.stringify(data)
       }).then(function (r) {
         return r.json().catch(function () { return {}; });
       }).then(function (res) {
+        if (timer) clearTimeout(timer);
         var ok = res && (res.success === 'true' || res.success === true);
         if (status) {
           status.className = 'form-status ' + (ok ? 'is-ok' : 'is-err');
@@ -130,6 +134,7 @@
         }
         if (ok && form.reset) form.reset();
       }).catch(function () {
+        if (timer) clearTimeout(timer);
         if (status) {
           status.className = 'form-status is-err';
           status.textContent = form.getAttribute('data-err');
