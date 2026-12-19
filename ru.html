@@ -57,9 +57,9 @@
     <div class="bookbar__field"><label for="w-dest">Куда</label><select id="w-dest"><option value="hurghada">Хургада, отели города</option><option value="sahl">Сахл Хашиш</option><option value="gouna">Эль-Гуна</option><option value="makadi">Макади Бэй</option><option value="soma">Сома Бэй</option><option value="safaga">Сафага</option><option value="quseir">Эль-Кусейр</option><option value="marsa">Марса-Алам</option><option value="portghalib">Порт Галиб</option><option value="luxor">Луксор</option></select></div>
     <div class="bookbar__field"><label for="w-vehicle">Автомобиль</label><select id="w-vehicle"><option value="sedan" data-name="седан (1–3)">седан (1–3)</option><option value="van" data-name="минивэн (4–6)">минивэн (4–6)</option><option value="bus" data-name="минибус (7–12)">минибус (7–12)</option></select></div>
     <div class="bookbar__field"><label for="w-date">Дата прилёта</label><input id="w-date" type="date"></div>
-    <button class="btn" data-widget-go type="button">Забронировать</button>
+    <button class="btn" data-widget-go type="button">Запросить цену</button>
     <div class="bookbar__result">
-      <span class="bookbar__price" data-price></span>
+      <span class="bookbar__price">Цена в WhatsApp</span>
       <span class="bookbar__note" data-price-note></span>
       <span class="bookbar__note">за автомобиль, в одну сторону</span>
     </div>
@@ -127,7 +127,7 @@
 <section class="section section--paper2" id="how">
   <div class="wrap">
     <div class="head" data-reveal><p class="kicker">Как это работает</p><h2>Три шага до машины у выхода</h2></div>
-    <div class="steps" style="margin-top:clamp(2rem,4vw,3.5rem)"><div class="step"><span class="step__no">01</span><h3>Пришлите детали</h3><p>Номер рейса, дату, отель и число пассажиров. Через форму на сайте или в WhatsApp.</p></div><div class="step"><span class="step__no">02</span><h3>Подтверждение</h3><p>Отвечаем в течение 15 минут: класс автомобиля, имя водителя, время встречи.</p></div><div class="step"><span class="step__no">03</span><h3>Вас встретят</h3><p>Водитель ждёт в зале прилёта с табличкой, помогает с багажом и везёт по адресу.</p></div></div>
+    <div class="steps" style="margin-top:clamp(2rem,4vw,3.5rem)"><div class="step"><span class="step__no">01</span><h3>Пришлите детали</h3><p>Номер рейса, дату, отель и число пассажиров. Через форму на сайте или в WhatsApp.</p></div><div class="step"><span class="step__no">02</span><h3>Подтверждение</h3><p>Отвечаем в тот же день: класс автомобиля, имя водителя, время встречи.</p></div><div class="step"><span class="step__no">03</span><h3>Вас встретят</h3><p>Водитель ждёт в зале прилёта с табличкой, помогает с багажом и везёт по адресу.</p></div></div>
   </div>
 </section>
 
@@ -205,13 +205,13 @@
   <div class="wrap split">
     <div class="head" data-reveal><p class="kicker">Вопросы</p><h2>Коротко о главном</h2>
       <p><a class="link-arrow" href="faq.html">Все вопросы и ответы <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p></div>
-    <div class="faq" data-reveal><details><summary>Как меня найдут в аэропорту?</summary><div class="faq__a">Водитель ждёт в зале прилёта, сразу после выхода из зоны выдачи багажа, с табличкой, на которой написано ваше имя. Если вы не видите его, позвоните или напишите в WhatsApp, и он подойдёт.</div></details><details><summary>Что, если рейс задержат?</summary><div class="faq__a">Мы следим за статусом рейса по номеру, который вы указали. Водитель приедет к новому времени прилёта, доплата не нужна.</div></details><details><summary>Сколько ждёт водитель?</summary><div class="faq__a">60 минут после посадки включены в цену. Если нужно больше, например на паспортном контроле, предупредите нас, и мы подождём.</div></details><details><summary>Сколько стоит трансфер в Эль-Гуну?</summary><div class="faq__a">Это зависит от отеля и класса машины. Напишите отель и даты, пришлём точный расчёт в течение 15 минут.</div></details></div>
+    <div class="faq" data-reveal><details><summary>Как меня найдут в аэропорту?</summary><div class="faq__a">Водитель ждёт в зале прилёта, сразу после выхода из зоны выдачи багажа, с табличкой, на которой написано ваше имя. Если вы не видите его, позвоните или напишите в WhatsApp, и он подойдёт.</div></details><details><summary>Что, если рейс задержат?</summary><div class="faq__a">Мы следим за статусом рейса по номеру, который вы указали. Водитель приедет к новому времени прилёта, доплата не нужна.</div></details><details><summary>Сколько ждёт водитель?</summary><div class="faq__a">60 минут после посадки включены в цену. Если нужно больше, например на паспортном контроле, предупредите нас, и мы подождём.</div></details><details><summary>Сколько стоит трансфер в Эль-Гуну?</summary><div class="faq__a">Это зависит от отеля и класса машины. Напишите отель и даты, пришлём точный расчёт в тот же день.</div></details></div>
   </div>
 </section>
 
 <section class="cta-band">
   <div class="wrap"><div class="cta-band__inner" data-reveal>
-    <h2>Прилетаете в Хургаду?</h2><p>Пришлите номер рейса и отель. Ответим подтверждением и данными водителя в течение 15 минут.</p>
+    <h2>Прилетаете в Хургаду?</h2><p>Пришлите номер рейса и отель. Ответим подтверждением и данными водителя в тот же день.</p>
     <div class="cta-band__actions">
       <a class="btn" href="https://wa.me/201031335253?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%82%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%B5%D1%80.%0A%D0%9E%D1%82%D0%BA%D1%83%D0%B4%D0%B0%3A%20%0A%D0%9A%D1%83%D0%B4%D0%B0%3A%20%0A%D0%94%D0%B0%D1%82%D0%B0%3A%20%0A%D0%9F%D0%B0%D1%81%D1%81%D0%B0%D0%B6%D0%B8%D1%80%D0%BE%D0%B2%3A%20%0A%D0%9D%D0%BE%D0%BC%D0%B5%D1%80%20%D1%80%D0%B5%D0%B9%D1%81%D0%B0%3A%20">WhatsApp</a>
       <a class="btn btn--ghost" href="booking.html">Заполнить форму</a>

@@ -119,6 +119,8 @@
         data[text] = shown;
       });
       data['Strona'] = data['Strona'] || location.pathname;
+      var ak = form.getAttribute('data-access-key');
+      if (ak) data.access_key = ak;
       var subject = form.querySelector('input[name="_subject"]');
       if (subject) data._subject = subject.value;
       var label0 = btn ? btn.textContent : '';
@@ -167,7 +169,8 @@
       else if (d && d.error) n0 = 0;            /* the counter has no visits yet */
       if (n0 === null) return;
       if (!counted) { try { localStorage.setItem('rsl_visit', '1'); } catch (err) {} }
-      var n = 2000 + n0;
+      var n = n0;
+      if (!(n > 0)) return;                      /* nothing real to show yet */
       var el = vis.querySelector('[data-visits-n]');
       if (el) {
         try { el.textContent = new Intl.NumberFormat(document.documentElement.lang || 'pl').format(n); }
