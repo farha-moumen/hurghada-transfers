@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=navy-photo-1">
 
-<script defer src="main.js?v=20261219"></script>
+<script defer src="main.js?v=20261220"></script>
 </head>
 <body class="page-inner">
 <a class="skip" href="#main">Skip</a>
@@ -48,27 +48,26 @@
 <section class="section">
   <div class="wrap split split--wide">
     <div>
-      <form class="form" data-book-form data-endpoint="https://api.web3forms.com/submit" data-access-key="" data-enabled="0"
-        data-sending="جارٍ الإرسال…" data-submit="أرسل الطلب" data-ok="شكراً — وصلنا طلبك. سنرد على واتساب أو بالهاتف في اليوم نفسه." data-err="لم يُرسل الطلب. حاول مرة أخرى أو راسلنا على واتساب." data-off="النموذج غير متاح مؤقتاً. راسلنا على واتساب وسنرد فوراً.">
-        <input type="hidden" name="_subject" value="طلب جديد من Red Sea Line">
-        <input type="hidden" name="_language" value="ar">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <form class="form" data-book-form data-wa="https://wa.me/201031335253?text=" data-intro="مرحباً، أريد حجز توصيل."
+        data-sending="جارٍ فتح واتساب…" data-submit="أرسل على واتساب" data-ok="فُتح واتساب مع طلبك. اضغط إرسال هناك — نرد في اليوم نفسه.">
         <div class="form-grid">
           <div class="field"><label for="b-name">الاسم *</label><input id="b-name" name="name" type="text" autocomplete="name" required></div>
           <div class="field"><label for="b-phone">الهاتف أو واتساب *</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" required></div>
+          <div class="field"><label for="b-flight">رقم الرحلة</label><input id="b-flight" name="flight" type="text" placeholder="مثلاً MS 7001" autocomplete="off"></div>
           <div class="field"><label for="b-type">الخدمة</label><select id="b-type" name="type"><option value="توصيل">توصيل</option><option value="رحلة">رحلة</option></select></div>
           <div class="field"><label for="b-tour">الرحلة</label><select id="b-tour" name="tour"><option value="">اختر رحلة</option><option value="giftun">جزر جفتون: سنوركلينج ودلافين</option><option value="dive">أول غوصة: شعاب سفاجا</option><option value="desert">الصحراء مساءً: دراجات رباعية وعشاء بدوي</option><option value="luxor">الأقصر في يوم: الكرنك ووادي الملوك</option><option value="wadi">وادي الجمال: المحمية والمانغروف</option><option value="sunset">غروب الجونة: بحيرات وعشاء على الماء</option></select></div>
           <div class="field"><label for="b-date">التاريخ</label><input id="b-date" name="date" type="date"></div>
+          <div class="field"><label for="b-time">الوقت</label><input id="b-time" name="time" type="time"></div>
           <div class="field"><label for="b-pax">عدد الأشخاص</label><select id="b-pax" name="pax"><option value="مسافر واحد">مسافر واحد</option><option value="مسافران">مسافران</option><option value="3 مسافرين">3 مسافرين</option><option value="4 مسافرين">4 مسافرين</option><option value="5 مسافرين">5 مسافرين</option><option value="6 مسافرين">6 مسافرين</option><option value="7–9 مسافرين">7–9 مسافرين</option><option value="10–12 مسافراً">10–12 مسافراً</option></select></div>
           <div class="field"><label for="b-from">مكان الاستلام</label><input id="b-from" name="from" type="text" placeholder="مثلاً مطار الغردقة"></div>
           <div class="field"><label for="b-to">الوجهة</label><select id="b-to" name="to"><option value="">اختر الوجهة</option><option value="hurghada">الغردقة، فنادق المدينة</option><option value="sahl">سهل حشيش</option><option value="gouna">الجونة</option><option value="makadi">خليج مكادي</option><option value="soma">سوما باي</option><option value="safaga">سفاجا</option><option value="quseir">القصير</option><option value="marsa">مرسى علم</option><option value="portghalib">ميناء الجلب</option><option value="luxor">الأقصر</option></select></div>
         </div>
-        <div class="field"><label for="b-notes">ملاحظات</label><textarea id="b-notes" name="notes" placeholder="أعمار الأطفال، الحقائب، رقم الرحلة…"></textarea></div>
+        <div class="field"><label for="b-notes">ملاحظات</label><textarea id="b-notes" name="notes" placeholder="أعمار الأطفال، الحقائب…"></textarea></div>
         <div class="form-actions">
-          <button class="btn" type="submit">أرسل الطلب</button>
+          <button class="btn" type="submit">أرسل على واتساب</button>
           <a class="btn btn--ghost" href="https://wa.me/201031335253?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84.%0A%D9%85%D9%86%3A%20%0A%D8%A5%D9%84%D9%89%3A%20%0A%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%3A%20%0A%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5%3A%20%0A%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A9%3A%20">راسلنا على واتساب</a>
         </div>
-        <p class="form-note">الطلب يصل مباشرة إلى بريدنا. واتساب طريق ثانٍ إن فضّلت الكتابة بنفسك.</p>
+        <p class="form-note">الزر يفتح واتساب برسالة جاهزة فيها بياناتك. ضغطة واحدة وتصلنا.</p>
         <p class="form-status" data-form-status aria-live="polite"></p>
       </form>
     </div>
