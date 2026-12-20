@@ -96,62 +96,29 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var status = form.querySelector('[data-form-status]');
-      var btn = form.querySelector('button[type="submit"]');
       if (form.checkValidity && !form.checkValidity()) {
         if (form.reportValidity) form.reportValidity();
         return;
       }
-      var endpoint = form.getAttribute('data-endpoint');
-      if (form.getAttribute('data-enabled') !== '1' || !endpoint) {
-        if (status) {
-          status.className = 'form-status is-err';
-          status.textContent = form.getAttribute('data-off') || '';
-        }
-        return;
-      }
-      var data = {};
+      /* build the message the visitor will send, in their language */
+      var lines = [];
+      var intro = form.getAttribute('data-intro');
+      if (intro) lines.push(intro);
       Array.prototype.forEach.call(form.elements, function (el) {
         if (!el.name || !el.value) return;
-        if (el.type === 'submit' || el.type === 'button' || el.type === 'hidden') return;
+        if (el.type === 'submit' || el.type === 'button') return;
         var label = form.querySelector('label[for="' + el.id + '"]');
         var text = label ? label.textContent.replace(/\s*\*$/, '').trim() : el.name;
         var shown = el.tagName === 'SELECT' ? el.options[el.selectedIndex].text : el.value;
-        data[text] = shown;
+        lines.push(text + ': ' + shown);
       });
-      data['Strona'] = data['Strona'] || location.pathname;
-      var ak = form.getAttribute('data-access-key');
-      if (ak) data.access_key = ak;
-      var subject = form.querySelector('input[name="_subject"]');
-      if (subject) data._subject = subject.value;
-      var label0 = btn ? btn.textContent : '';
-      if (btn) { btn.disabled = true; btn.textContent = form.getAttribute('data-sending') || label0; }
-      if (status) { status.className = 'form-status'; status.textContent = ''; }
-      var ctrl = ('AbortController' in window) ? new AbortController() : null;
-      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 9000) : null;
-      fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        signal: ctrl ? ctrl.signal : undefined,
-        body: JSON.stringify(data)
-      }).then(function (r) {
-        return r.json().catch(function () { return {}; });
-      }).then(function (res) {
-        if (timer) clearTimeout(timer);
-        var ok = res && (res.success === 'true' || res.success === true);
-        if (status) {
-          status.className = 'form-status ' + (ok ? 'is-ok' : 'is-err');
-          status.textContent = ok ? form.getAttribute('data-ok') : form.getAttribute('data-err');
-        }
-        if (ok && form.reset) form.reset();
-      }).catch(function () {
-        if (timer) clearTimeout(timer);
-        if (status) {
-          status.className = 'form-status is-err';
-          status.textContent = form.getAttribute('data-err');
-        }
-      }).then(function () {
-        if (btn) { btn.disabled = false; btn.textContent = form.getAttribute('data-submit') || label0; }
-      });
+      var base = form.getAttribute('data-wa');
+      if (!base) return;
+      var url = base + encodeURIComponent(lines.join('\n'));
+      if (status) { status.className = 'form-status'; status.textContent = form.getAttribute('data-sending') || ''; }
+      var win = window.open(url, '_blank');
+      if (!win) window.location.href = url;
+      if (status) { status.className = 'form-status is-ok'; status.textContent = form.getAttribute('data-ok') || ''; }
     });
   }
 
