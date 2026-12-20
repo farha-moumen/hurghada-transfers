@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Prata&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=navy-photo-1">
 
-<script defer src="main.js?v=20261219"></script>
+<script defer src="main.js?v=20261220"></script>
 </head>
 <body class="page-inner">
 <a class="skip" href="#main">Skip</a>
@@ -48,27 +48,26 @@
 <section class="section">
   <div class="wrap split split--wide">
     <div>
-      <form class="form" data-book-form data-endpoint="https://api.web3forms.com/submit" data-access-key="" data-enabled="0"
-        data-sending="Отправляем…" data-submit="Отправить заявку" data-ok="Спасибо — заявка у нас. Ответим в WhatsApp или по телефону в тот же день." data-err="Заявка не отправилась. Попробуйте ещё раз или напишите в WhatsApp." data-off="Форма временно недоступна. Напишите нам в WhatsApp — отвечаем сразу.">
-        <input type="hidden" name="_subject" value="Новая заявка с сайта Red Sea Line">
-        <input type="hidden" name="_language" value="ru">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <form class="form" data-book-form data-wa="https://wa.me/201031335253?text=" data-intro="Здравствуйте! Хочу заказать трансфер."
+        data-sending="Открываем WhatsApp…" data-submit="Отправить в WhatsApp" data-ok="WhatsApp открылся с вашей заявкой. Нажмите там «отправить» — ответим в тот же день.">
         <div class="form-grid">
           <div class="field"><label for="b-name">Имя и фамилия *</label><input id="b-name" name="name" type="text" autocomplete="name" required></div>
           <div class="field"><label for="b-phone">Телефон или WhatsApp *</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" required></div>
+          <div class="field"><label for="b-flight">Номер рейса</label><input id="b-flight" name="flight" type="text" placeholder="напр. MS 7001" autocomplete="off"></div>
           <div class="field"><label for="b-type">Услуга</label><select id="b-type" name="type"><option value="Трансфер">Трансфер</option><option value="Экскурсия">Экскурсия</option></select></div>
           <div class="field"><label for="b-tour">Экскурсия</label><select id="b-tour" name="tour"><option value="">Выберите экскурсию</option><option value="giftun">Острова Гифтун: снорклинг и дельфины</option><option value="dive">Первый дайв: рифы у Сафаги</option><option value="desert">Пустыня вечером: квадроциклы и ужин у бедуинов</option><option value="luxor">Луксор за день: Карнак и Долина царей</option><option value="wadi">Вади-эль-Гемаль: заповедник и мангры</option><option value="sunset">Закат в Эль-Гуне: лагуны и ужин у воды</option></select></div>
           <div class="field"><label for="b-date">Дата</label><input id="b-date" name="date" type="date"></div>
+          <div class="field"><label for="b-time">Время</label><input id="b-time" name="time" type="time"></div>
           <div class="field"><label for="b-pax">Пассажиров</label><select id="b-pax" name="pax"><option value="1 пассажир">1 пассажир</option><option value="2 пассажира">2 пассажира</option><option value="3 пассажира">3 пассажира</option><option value="4 пассажира">4 пассажира</option><option value="5 пассажиров">5 пассажиров</option><option value="6 пассажиров">6 пассажиров</option><option value="7–9 пассажиров">7–9 пассажиров</option><option value="10–12 пассажиров">10–12 пассажиров</option></select></div>
           <div class="field"><label for="b-from">Откуда забрать</label><input id="b-from" name="from" type="text" placeholder="напр. аэропорт Хургады"></div>
           <div class="field"><label for="b-to">Куда</label><select id="b-to" name="to"><option value="">Выберите место</option><option value="hurghada">Хургада, отели города</option><option value="sahl">Сахл Хашиш</option><option value="gouna">Эль-Гуна</option><option value="makadi">Макади Бэй</option><option value="soma">Сома Бэй</option><option value="safaga">Сафага</option><option value="quseir">Эль-Кусейр</option><option value="marsa">Марса-Алам</option><option value="portghalib">Порт Галиб</option><option value="luxor">Луксор</option></select></div>
         </div>
-        <div class="field"><label for="b-notes">Примечания</label><textarea id="b-notes" name="notes" placeholder="Возраст детей, чемоданы, номер рейса…"></textarea></div>
+        <div class="field"><label for="b-notes">Примечания</label><textarea id="b-notes" name="notes" placeholder="Возраст детей, чемоданы…"></textarea></div>
         <div class="form-actions">
-          <button class="btn" type="submit">Отправить заявку</button>
+          <button class="btn" type="submit">Отправить в WhatsApp</button>
           <a class="btn btn--ghost" href="https://wa.me/201031335253?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%82%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%B5%D1%80.%0A%D0%9E%D1%82%D0%BA%D1%83%D0%B4%D0%B0%3A%20%0A%D0%9A%D1%83%D0%B4%D0%B0%3A%20%0A%D0%94%D0%B0%D1%82%D0%B0%3A%20%0A%D0%9F%D0%B0%D1%81%D1%81%D0%B0%D0%B6%D0%B8%D1%80%D0%BE%D0%B2%3A%20%0A%D0%9D%D0%BE%D0%BC%D0%B5%D1%80%20%D1%80%D0%B5%D0%B9%D1%81%D0%B0%3A%20">Написать в WhatsApp</a>
         </div>
-        <p class="form-note">Заявка сразу попадает в нашу почту. WhatsApp — второй способ, если удобнее написать самим.</p>
+        <p class="form-note">Кнопка открывает WhatsApp с готовым сообщением. Одно нажатие — и заявка у нас.</p>
         <p class="form-status" data-form-status aria-live="polite"></p>
       </form>
     </div>
